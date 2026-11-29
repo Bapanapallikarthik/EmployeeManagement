@@ -4,7 +4,7 @@ import ConfirmDialog from "./ConfirmDialog";
 import EmployeeDetailDialog from "./EmployeeDetailDialog";
 import StatsGrid from "./StatsGrid";
 import { useToast } from "./toastStore";
-import { apiUrl } from "../utils/api";
+import { apiUrl, parseJsonResponse } from "../utils/api";
 import {
   exportRecordsToCsv,
   getAvatarColorClass,
@@ -70,7 +70,7 @@ export default function RecordList() {
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
-      const data = await response.json();
+      const data = await parseJsonResponse(response);
       setRecords(Array.isArray(data) ? data : []);
       if (showFeedback) {
         notify({ title: "Directory refreshed", message: `Loaded ${data.length} records.` });

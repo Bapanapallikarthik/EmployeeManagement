@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useToast } from "./toastStore";
-import { apiUrl } from "../utils/api";
+import { apiUrl, parseJsonResponse } from "../utils/api";
 import {
   COMMON_POSITIONS,
   getAvatarColorClass,
@@ -59,7 +59,7 @@ export default function Record() {
         if (!response.ok) {
           throw new Error(`Unable to load record (HTTP ${response.status})`);
         }
-        const record = await response.json();
+        const record = await parseJsonResponse(response);
         if (!record) {
           navigate("/");
           return;
