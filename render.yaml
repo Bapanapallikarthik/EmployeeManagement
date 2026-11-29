@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: employee-management-api
+    runtime: node
+    rootDir: mern/server
+    buildCommand: npm ci
+    startCommand: node server.js
+    envVars:
+      - key: ATLAS_URI
+        sync: false

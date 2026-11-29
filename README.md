@@ -103,6 +103,16 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+## Deploy the API to Render
+
+This repository keeps the API package in `mern/server`, not at the repository root. The root-level `render.yaml` configures Render to build and start the API from that directory.
+
+1. In Render, create a new Blueprint and select this repository.
+2. Set `ATLAS_URI` to your MongoDB Atlas connection string when prompted.
+3. Deploy the `employee-management-api` web service.
+
+Render provides the `PORT` environment variable automatically. The configured start command runs `server.js` directly, so a local `config.env` file is not needed in production. Make sure your Atlas cluster allows connections from the deployed service.
+
 ## GitHub Codespaces and Dev Containers
 
 GitHub Codespaces is an easy and fast way to get this project running without installing anything locally. It uses a dev container, which is a Docker environment configured for development.
