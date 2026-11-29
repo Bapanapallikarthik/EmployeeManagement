@@ -4,6 +4,7 @@ import ConfirmDialog from "./ConfirmDialog";
 import EmployeeDetailDialog from "./EmployeeDetailDialog";
 import StatsGrid from "./StatsGrid";
 import { useToast } from "./toastStore";
+import { apiUrl } from "../utils/api";
 import {
   exportRecordsToCsv,
   getAvatarColorClass,
@@ -65,7 +66,7 @@ export default function RecordList() {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch("/record/");
+      const response = await fetch(apiUrl("/record/"));
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
@@ -215,7 +216,7 @@ export default function RecordList() {
         deleteTarget.type === "bulk" ? deleteTarget.ids : [deleteTarget.record._id];
 
       const results = await Promise.all(
-        idsToDelete.map((id) => fetch(`/record/${id}`, { method: "DELETE" }))
+        idsToDelete.map((id) => fetch(apiUrl(`/record/${id}`), { method: "DELETE" }))
       );
 
       const failed = results.filter((res) => !res.ok);
@@ -529,7 +530,7 @@ export default function RecordList() {
             <div>
               <p className="font-semibold text-[var(--danger)]">Unable to fetch employee records</p>
               <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                {error} — Verify the Express API is running on port 5050.
+                {error} — Verify the backend API server is running and reachable.
               </p>
             </div>
             <button

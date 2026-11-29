@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useToast } from "./toastStore";
+import { apiUrl } from "../utils/api";
 import {
   COMMON_POSITIONS,
   getAvatarColorClass,
@@ -54,7 +55,7 @@ export default function Record() {
       setIsLoadingRecord(true);
       setSubmitError(null);
       try {
-        const response = await fetch(`/record/${id}`);
+        const response = await fetch(apiUrl(`/record/${id}`));
         if (!response.ok) {
           throw new Error(`Unable to load record (HTTP ${response.status})`);
         }
@@ -228,7 +229,7 @@ export default function Record() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch(isNew ? "/record" : `/record/${params.id}`, {
+      const response = await fetch(apiUrl(isNew ? "/record" : `/record/${params.id}`), {
         method: isNew ? "POST" : "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
