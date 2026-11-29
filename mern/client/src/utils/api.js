@@ -1,3 +1,5 @@
+const DEFAULT_PROD_API_URL = "https://employeemanagement-5-eoqf.onrender.com";
+
 function normalizeBaseUrl(value) {
   const cleaned = (value || "")
     .trim()
@@ -13,12 +15,14 @@ function normalizeBaseUrl(value) {
   return `https://${cleaned}`;
 }
 
-const baseApiUrl = normalizeBaseUrl(import.meta.env.VITE_API_URL);
+const configuredApiUrl = normalizeBaseUrl(import.meta.env.VITE_API_URL);
+const baseApiUrl =
+  configuredApiUrl || (import.meta.env.PROD ? DEFAULT_PROD_API_URL : "");
 
 /**
  * Build a backend API URL.
- * Uses VITE_API_URL in production (e.g., Render URL on Vercel),
- * or falls back to relative paths for local Vite dev proxy.
+ * Uses VITE_API_URL (or the default Render URL in production builds),
+ * and falls back to relative paths for local Vite dev proxy.
  */
 export function apiUrl(path) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
@@ -26,7 +30,7 @@ export function apiUrl(path) {
 }
 
 /**
- * Parse a JSON API response and fail clearly if HTML (e.g. Vercel SPA fallback) is returned.
+ * Parse a JSON API response and fail clearly if HTML (e.g. SPA fallback) is returned.
  */
 export async function parseJsonResponse(response) {
   const contentType = response.headers.get("content-type") || "";
@@ -34,7 +38,7 @@ export async function parseJsonResponse(response) {
     const bodyPreview = (await response.text()).trim().slice(0, 80);
     if (bodyPreview.startsWith("<")) {
       throw new Error(
-        "Received HTML instead of JSON. Set VITE_API_URL to your Render backend URL in Vercel Environment Variables and redeploy."
+        `Received HTML instead of JSON from ${response.url || "the API"}. Verify the Render backend URL is reachable.`
       );
     }
     throw new Error(`Expected JSON response but received "${contentType || "unknown"}".`);
